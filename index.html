@@ -231,6 +231,7 @@
   <h1>Natijangiz</h1>
   <div id="resBody"></div>
   <p class="note">Bu sun’iy intellekt bergan taxminiy baho: Part 1.1 javoblari qisqa, shuning uchun daraja aniq emas, mo‘ljal sifatida qabul qiling. Natija o‘qituvchingizga ham yuborildi.</p>
+  <button class="btn primary next-student" type="button" style="margin-top:22px">Keyingi talaba</button>
 </section>
 
 <!-- DONE (no AI result / already taken) -->
@@ -238,6 +239,7 @@
   <p class="kicker">CEFR Multilevel imtihoni, ingliz tili</p>
   <h1 id="doneTitle">Javoblaringiz qabul qilindi</h1>
   <p class="facts" id="doneText"></p>
+  <button class="btn primary next-student" type="button">Keyingi talaba</button>
 </section>
 
 <div class="scrim" id="modal" hidden>
@@ -584,6 +586,26 @@
   $('#resendBtn').addEventListener('click', () => { if (retryPayload) sendAnswer(retryPayload[0], retryPayload[1], retryPayload[2], 3); });
   $('#anRetry').addEventListener('click', finish);
   window.addEventListener('beforeunload', e => { if (S && S.token && !S.done) { save(); e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------------- next student (shared device) ---------------- */
+  // Bir marta topshirish qoidasi serverda ism bo'yicha tekshiriladi, shuning uchun bu xavfsiz.
+  function nextStudent() {
+    stopMic();
+    clearTimeout(recTimer); clearInterval(tickTimer);
+    clearStore();
+    S = null; pendingName = null; retryPayload = null; recording = false; heardMs = 0;
+    ['#nameIn', '#q1', '#q2', '#q3'].forEach(sel => { $(sel).value = ''; });
+    ['#startErr', '#setupErr', '#micErr'].forEach(sel => { $(sel).textContent = ''; });
+    $('#micBtn').disabled = false; $('#micBtn').textContent = 'Mikrofonni yoqish';
+    $('#micMeter').hidden = true;
+    $('#resBody').innerHTML = '';
+    show('sStart');
+    $('#nameIn').focus();
+  }
+  document.querySelectorAll('.next-student').forEach(b => b.addEventListener('click', () => {
+    modal('Keyingi talaba', 'Natija yopiladi va bu qurilmada yangi talaba testni boshlaydi. Davom etasizmi?',
+      [{ label: 'Bekor qilish' }, { label: 'Ha, boshlash', primary: true, onClick: nextStudent }]);
+  }));
 
   /* ---------------- init ---------------- */
   function init() {
