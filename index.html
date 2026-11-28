@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CEFR Speaking Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#14263a; --desk:#edf1f4; --paper:#ffffff; --line:#d3dbe3; --muted:#56687a; --text-2:#26394c;
+    --field:#ffffff; --line-hover:#a9b7c4;
+    --accent:#0a6a94; --accent-hover:#085a7e; --on-accent:#ffffff; --accent-soft:#e2eff5;
+    --done:#17804a; --done-soft:#e2f3e9; --warn:#b42318; --warn-soft:#fbe7e4; --rec:#d92d20;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:"Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --ink:#e4ecf3; --desk:#0f1a25; --paper:#16222f; --line:#2c3b4a; --muted:#9aabbb; --text-2:#c6d2dd;
+      --field:#1b2937; --line-hover:#4a5d70;
+      --accent:#4fb0dc; --accent-hover:#6bc0e6; --on-accent:#06131c; --accent-soft:#173446;
+      --done:#3bb377; --done-soft:#173326; --warn:#ef6b57; --warn-soft:#3a1d19; --rec:#ff6b5e;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --ink:#e4ecf3; --desk:#0f1a25; --paper:#16222f; --line:#2c3b4a; --muted:#9aabbb; --text-2:#c6d2dd;
+    --field:#1b2937; --line-hover:#4a5d70;
+    --accent:#4fb0dc; --accent-hover:#6bc0e6; --on-accent:#06131c; --accent-soft:#173446;
+    --done:#3bb377; --done-soft:#173326; --warn:#ef6b57; --warn-soft:#3a1d19; --rec:#ff6b5e;
+  }
+  *{box-sizing:border-box}
+  :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--desk)}
+  html,body{margin:0;min-height:100%}
+  body{font-family:var(--sans);color:var(--ink);background:var(--desk);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  [hidden]{display:none !important}
+  button{font:inherit}
+  :focus-visible{outline:3px solid #7cc4e0;outline-offset:2px}
+  .flag{height:10px;background:linear-gradient(to bottom,#0a99b5 0 3px,#ce1126 3px 4px,#fff 4px 6px,#ce1126 6px 7px,#1eb53a 7px 10px)}
+  .wrap{max-width:640px;width:100%;margin:0 auto;padding:48px 20px 56px}
+  .wrap.wide{max-width:820px}
+  .kicker{color:var(--muted);margin:0 0 4px;font-size:15px}
+  h1{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1.05;letter-spacing:-.01em;margin:0 0 14px}
+  h2{font-size:20px;margin:30px 0 12px}
+  .facts{font-size:19px;margin:0 0 24px}
+  .rules{margin:0 0 30px;padding-left:20px;color:var(--text-2)}
+  .rules li{margin:6px 0}
+  .field label{display:block;font-weight:600;margin-bottom:8px}
+  .field input{width:100%;font:inherit;font-size:18px;padding:13px 15px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+  .field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .field + .field{margin-top:16px}
+  .hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+  .err{color:var(--warn);min-height:24px;margin:10px 0 14px;font-size:15px}
+  .btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:8px;padding:12px 20px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+  .btn:hover{border-color:var(--line-hover)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .btn.big{font-size:19px;padding:15px 30px;border-radius:10px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:0 0 16px}
+  .card h3{margin:0 0 6px;font-size:19px}
+  .card p{margin:0 0 14px;color:var(--text-2)}
+  .ok-line{display:flex;align-items:center;gap:8px;color:var(--done);font-weight:600;margin:0 0 14px}
+  .meter{height:12px;border-radius:6px;background:var(--accent-soft);overflow:hidden;margin:6px 0 14px}
+  .meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .08s linear}
+  .meter.rec i{background:var(--rec)}
+
+  /* speaking screen */
+  .qcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px 28px 28px;text-align:center}
+  .qcount{color:var(--muted);font-weight:600;margin:0 0 10px}
+  .qtext{font-family:var(--serif);font-size:30px;line-height:1.25;margin:0 auto 26px;max-width:24ch}
+  .ring{position:relative;width:148px;height:148px;margin:0 auto 14px}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:9}
+  .ring .bg{stroke:var(--accent-soft)}
+  .ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+  .rec .ring .fg{stroke:var(--rec)}
+  .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-variant-numeric:tabular-nums}
+  .state{min-height:26px;margin:0 0 12px;color:var(--text-2);font-weight:500}
+  .rec .state{color:var(--rec)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--rec);margin-right:8px;vertical-align:middle;animation:blink 1s steps(2,start) infinite}
+  @keyframes blink{to{visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+  .qcard .meter{max-width:320px;margin:0 auto 22px}
+  .rec .meter i{background:var(--rec)}
+  .steps{display:flex;justify-content:center;gap:8px;margin:0 0 18px}
+  .steps i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+  .steps i.on{background:var(--accent)}
+  .steps i.done{background:var(--done)}
+
+  /* result */
+  .levelbox{display:flex;gap:22px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .badge{flex:none;width:104px;height:104px;border-radius:18px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--serif);font-size:40px;font-weight:600}
+  .badge.small{width:auto;height:auto;padding:2px 10px;border-radius:6px;font-family:var(--sans);font-size:14px;font-weight:700;background:var(--accent-soft);color:var(--ink)}
+  .levelbox .lbl{color:var(--muted);font-size:14px;margin:0 0 4px;font-weight:600}
+  .levelbox p{margin:0}
+  .crit{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px 18px}
+  .crit-row{display:grid;grid-template-columns:190px 70px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .crit-row:last-child{border-bottom:0}
+  .crit-row b{font-weight:600}
+  .crit-row span:last-child{color:var(--text-2)}
+  .ans{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px}
+  .ans h3{margin:0 0 10px;font-size:17px}
+  .ans h4{margin:14px 0 6px;font-size:14px;color:var(--muted);font-weight:600}
+  .quote{font-family:var(--serif);font-size:17px;line-height:1.6;background:var(--desk);border-radius:8px;padding:10px 14px;margin:0}
+  .quote.empty{font-family:var(--sans);font-size:15px;color:var(--muted)}
+  .ans ul{margin:0;padding-left:20px}
+  .ans li{margin:3px 0}
+  .mist{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:0 0 8px}
+  .mist .fix{margin:0 0 2px}
+  .mist s{color:var(--warn)}
+  .mist ins{text-decoration:none;color:var(--done);font-weight:600}
+  .mist p{margin:0;font-size:14px;color:var(--text-2)}
+  .model{border-left:3px solid var(--done);background:var(--done-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin:0;font-family:var(--serif);font-size:17px;line-height:1.6}
+  .tips{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 20px 14px 40px;margin:0}
+  .tips li{margin:6px 0}
+  .note{color:var(--muted);font-size:14px;margin:22px 0 0}
+
+  .scrim{position:fixed;inset:0;background:rgba(20,38,58,.55);display:grid;place-items:center;padding:20px;z-index:50}
+  .dialog{background:var(--paper);border-radius:12px;max-width:460px;width:100%;padding:24px 24px 20px}
+  .dialog h3{margin:0 0 8px;font-size:21px}
+  .dialog p{margin:0 0 20px;color:var(--text-2)}
+  .dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .spin{width:34px;height:34px;border:3px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;animation:r .8s linear infinite;margin:0 0 14px}
+  .center .spin{margin:0 auto 16px}
+  @keyframes r{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+  .center{text-align:center}
+
+  @media (max-width:640px){
+    h1{font-size:44px}
+    .wrap{padding-top:32px}
+    .qtext{font-size:24px}
+    .crit-row{grid-template-columns:1fr auto;}
+    .crit-row span:last-child{grid-column:1 / -1}
+    .levelbox{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="flag"></div>
+
+<!-- START -->
+<section id="sStart" class="wrap" hidden>
+  <p class="kicker">CEFR Multilevel imtihoni, ingliz tili</p>
+  <h1>Speaking</h1>
+  <p class="facts">Part 1.1: 1–3 ta savol, har biriga 30 soniya.</p>
+  <ul class="rules">
+    <li>Testni faqat bir marta topshirish mumkin.</li>
+    <li>Savollaringizni o‘zingiz yozasiz, ular shu tartibda beriladi.</li>
+    <li><b>Start speaking</b> tugmasini bosgach, signal eshitiladi. Shundan keyin 30 soniya gapirasiz, yozuv o‘zi to‘xtaydi va yuboriladi.</li>
+    <li>Javoblaringiz yozib olinadi, AI (Google Gemini) ularni baholaydi. Natija sizga ko‘rsatiladi va o‘qituvchingizga ham yuboriladi.</li>
+    <li>Tinch joyda o‘tiring, iloji bo‘lsa mikrofonli quloqchin taqing.</li>
+  </ul>
+  <form id="startForm" class="field" autocomplete="off" novalidate>
+    <label for="nameIn">Ism va familiyangiz</label>
+    <input id="nameIn" type="text" maxlength="80" placeholder="Masalan: Aziza Rahimova" spellcheck="false">
+    <p class="err" id="startErr" role="alert"></p>
+    <button class="btn primary" id="startBtn" type="submit">Davom etish</button>
+  </form>
+  <a class="btn primary" id="openExam" href="https://script.google.com/macros/s/AKfycbwLhyzRJkEf4wjQKZ06z-97wclFDT4uEsclaYProjenUKbCGkeA3A2F0CqgGSG8AXHb/exec?test=speaking" target="_blank" rel="noopener" hidden>Testni boshlash</a>
+</section>
+
+<!-- MIC CHECK -->
+<section id="sMic" class="wrap" hidden>
+  <p class="kicker" id="micWho"></p>
+  <h1>Mikrofon</h1>
+  <div class="card">
+    <h3>Mikrofonni tekshiring</h3>
+    <p>Tugmani bosing va brauzer so‘raganda mikrofonga ruxsat bering. Keyin biror narsa deng, masalan: “Hello, my name is…”.</p>
+    <div class="meter" id="micMeter" hidden><i></i></div>
+    <p class="ok-line" id="micOk" hidden>✓ Ovozingiz eshitilyapti</p>
+    <p class="err" id="micErr" role="alert"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="micBtn" type="button">Mikrofonni yoqish</button>
+      <button class="btn primary" id="micNext" type="button" disabled>Davom etish</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS SETUP -->
+<section id="sSetup" class="wrap" hidden>
+  <p class="kicker" id="setupWho"></p>
+  <h1>Savollar</h1>
+  <p class="facts">Tayyorlagan savollaringizni yozing. Kamida bitta, ko‘pi bilan uchta.</p>
+  <form id="setupForm" autocomplete="off" novalidate>
+    <div class="field"><label for="q1">Savol 1</label><input id="q1" type="text" maxlength="200" placeholder="What do you usually do at the weekend?"></div>
+    <div class="field"><label for="q2">Savol 2 <span style="color:var(--muted);font-weight:500">(ixtiyoriy)</span></label><input id="q2" type="text" maxlength="200" placeholder="Tell me about your hometown."></div>
+    <div class="field"><label for="q3">Savol 3 <span style="color:var(--muted);font-weight:500">(ixtiyoriy)</span></label><input id="q3" type="text" maxlength="200" placeholder="What kind of music do you like?"></div>
+    <p class="err" id="setupErr" role="alert"></p>
+    <button class="btn primary" type="submit" id="setupBtn">Testni boshlash</button>
+  </form>
+</section>
+
+<!-- SPEAK -->
+<section id="sSpeak" class="wrap" hidden>
+  <div class="qcard" id="qcard">
+    <div class="steps" id="steps"></div>
+    <p class="qcount" id="qCount">Savol 1 / 3</p>
+    <p class="qtext" id="qText"></p>
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="ringFg" cx="50" cy="50" r="44"/></svg>
+      <b id="secs">30</b>
+    </div>
+    <p class="state" id="recState" role="status">Tayyor bo‘lsangiz, tugmani bosing. Signaldan keyin gapiring.</p>
+    <div class="meter" id="recMeter"><i></i></div>
+    <button class="btn primary big" id="speakBtn" type="button">Start speaking</button>
+    <div id="sendBox" hidden><div class="spin" style="margin:0 auto 10px"></div><p class="state">Javob yuborilmoqda…</p></div>
+    <div id="sendFail" hidden>
+      <p class="err">Javobni yuborib bo‘lmadi. Internetni tekshiring.</p>
+      <button class="btn primary" id="resendBtn" type="button">Qayta yuborish</button>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYZE -->
+<section id="sAnalyze" class="wrap center" hidden>
+  <div class="spin"></div>
+  <h1 style="font-size:38px">Tahlil qilinmoqda</h1>
+  <p class="facts" id="anText">AI javoblaringizni tinglab, baholamoqda. Bu 20–60 soniya olishi mumkin, sahifani yopmang.</p>
+  <button class="btn primary" id="anRetry" type="button" hidden>Qayta urinish</button>
+</section>
+
+<!-- RESULT -->
+<section id="sResult" class="wrap wide" hidden>
+  <p class="kicker" id="resWho"></p>
+  <h1>Natijangiz</h1>
+  <div id="resBody"></div>
+  <p class="note">Bu sun’iy intellekt bergan taxminiy baho: Part 1.1 javoblari qisqa, shuning uchun daraja aniq emas, mo‘ljal sifatida qabul qiling. Natija o‘qituvchingizga ham yuborildi.</p>
+</section>
+
+<!-- DONE (no AI result / already taken) -->
+<section id="sDone" class="wrap" hidden>
+  <p class="kicker">CEFR Multilevel imtihoni, ingliz tili</p>
+  <h1 id="doneTitle">Javoblaringiz qabul qilindi</h1>
+  <p class="facts" id="doneText"></p>
+</section>
+
+<div class="scrim" id="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="spin" id="mSpin" hidden></div>
+    <h3 id="mTitle"></h3>
+    <p id="mBody"></p>
+    <div class="dialog-actions" id="mActions"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const TEST_ID = 'speaking';
+  const EXAM_ID = 'cefr-speaking-01';
+  const STORE = 'cefr_exam_' + EXAM_ID;
+  const ANSWER_SEC = 30;
+  const CRITERIA = [['fluency', 'Ravonlik va izchillik'], ['vocabulary', 'So‘z boyligi'], ['grammar', 'Grammatika'], ['pronunciation', 'Talaffuz'], ['task', 'Savolga javob']];
+  // Apps Script server manzili (Deploy → Web app URL). Sahifa boshqa joyda turadi va shu manzilga murojaat qiladi.
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwLhyzRJkEf4wjQKZ06z-97wclFDT4uEsclaYProjenUKbCGkeA3A2F0CqgGSG8AXHb/exec';
+  const hasServer = !!API_URL;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  let S = null, pendingName = null, stream = null, actx = null, analyser = null, rafId = 0;
+  let recorder = null, chunks = [], recTimer = null, tickTimer = null, recStart = 0, recording = false;
+  let heardMs = 0, lastT = 0, micNextAction = null, retryPayload = null;
+
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || null; } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+  function clearStore() { try { localStorage.removeItem(STORE); } catch (e) {} }
+  function call(fn, args, ok, bad) {
+    if (!hasServer) { bad(new Error('no-server')); return; }
+    // text/plain — CORS preflight bo'lmasligi uchun (Apps Script OPTIONS so'rovini qabul qilmaydi)
+    fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(j => { if (j && Object.prototype.hasOwnProperty.call(j, 'result')) ok(j.result); else bad(new Error((j && j.error) || 'bad')); })
+      .catch(bad);
+  }
+  function show(id) { ['sStart', 'sMic', 'sSetup', 'sSpeak', 'sAnalyze', 'sResult', 'sDone'].forEach(x => { document.getElementById(x).hidden = x !== id; }); window.scrollTo(0, 0); }
+  function modal(title, html, actions) {
+    $('#mTitle').textContent = title; $('#mBody').innerHTML = html;
+    const box = $('#mActions'); box.innerHTML = '';
+    (actions || []).forEach(a => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (a.primary ? ' primary' : ''); b.textContent = a.label;
+      b.onclick = () => { closeModal(); if (a.onClick) a.onClick(); }; box.appendChild(b);
+    });
+    $('#mSpin').hidden = !!(actions && actions.length); $('#modal').hidden = false;
+    if (box.lastElementChild) box.lastElementChild.focus();
+  }
+  function closeModal() { $('#modal').hidden = true; }
+  const cleanName = s => String(s || '').replace(/\s+/g, ' ').trim();
+
+  /* ---------------- microphone ---------------- */
+  function micSupported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+  async function enableMic() {
+    if (stream && stream.getAudioTracks().some(t => t.readyState === 'live')) return;
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    const AC = window.AudioContext || window.webkitAudioContext;
+    actx = actx || new AC();
+    if (actx.state === 'suspended') { try { await actx.resume(); } catch (e) {} }
+    const src = actx.createMediaStreamSource(stream);
+    analyser = actx.createAnalyser(); analyser.fftSize = 1024;
+    src.connect(analyser);
+    // If the track ends mid-answer, MediaRecorder stops by itself and the part already recorded is sent.
+    meterLoop();
+  }
+  function rms() {
+    if (!analyser) return 0;
+    const buf = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(buf);
+    let s = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; s += v * v; }
+    return Math.sqrt(s / buf.length);
+  }
+  function meterLoop() {
+    cancelAnimationFrame(rafId);
+    const step = t => {
+      const v = rms(), w = Math.min(100, v * 600);
+      document.querySelectorAll('#micMeter i, #recMeter i').forEach(el => { el.style.width = w + '%'; });
+      if (!$('#sMic').hidden) {
+        const dt = lastT ? t - lastT : 0;
+        if (v > 0.03) heardMs += dt;
+        if (heardMs > 350 && $('#micNext').disabled) { $('#micOk').hidden = false; $('#micNext').disabled = false; }
+      }
+      lastT = t;
+      rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+  }
+  function micErrorText(e) {
+    const n = e && e.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError') return 'Mikrofonga ruxsat berilmadi. Manzil satridagi 🔒 belgisini bosib, mikrofonga ruxsat bering, keyin sahifani yangilang.';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'Mikrofon topilmadi. Mikrofon yoki quloqchinni ulab, qayta urinib ko‘ring.';
+    if (n === 'NotReadableError') return 'Mikrofonni boshqa dastur band qilgan (masalan, Zoom yoki Telegram qo‘ng‘irog‘i). Uni yopib, qayta urinib ko‘ring.';
+    return 'Mikrofonni yoqib bo‘lmadi. Boshqa brauzerda (Chrome) ochib ko‘ring.';
+  }
+  function showMic(who, onNext) {
+    micNextAction = onNext;
+    $('#micWho').textContent = who;
+    $('#micErr').textContent = ''; $('#micOk').hidden = true; $('#micNext').disabled = true; heardMs = 0;
+    $('#micMeter').hidden = !stream;
+    show('sMic');
+    if (!micSupported()) { $('#micErr').textContent = 'Bu brauzer ovoz yozishni qo‘llamaydi. Chrome yoki Safari’ning yangi versiyasida oching.'; $('#micBtn').disabled = true; }
+  }
+
+  /* ---------------- flow: start ---------------- */
+  function checkName(name) {
+    const btn = $('#startBtn'); btn.disabled = true; btn.textContent = 'Tekshirilmoqda…';
+    const reset = () => { btn.disabled = false; btn.textContent = 'Davom etish'; };
+    call('checkName', [name, TEST_ID], res => {
+      reset();
+      if (res && res.ok) { pendingName = res.name; showMic(pendingName, () => { $('#setupWho').textContent = pendingName; show('sSetup'); $('#q1').focus(); }); }
+      else if (res && res.code === 'used') $('#startErr').textContent = 'Bu ism bilan test allaqachon topshirilgan. Qayta topshirish uchun o‘qituvchingizga murojaat qiling.';
+      else if (res && res.code === 'invalid') $('#startErr').textContent = 'Ism va familiyangizni to‘liq yozing.';
+      else $('#startErr').textContent = 'Tekshirib bo‘lmadi. Qayta urinib ko‘ring.';
+    }, () => { reset(); $('#startErr').textContent = 'Server bilan bog‘lanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.'; });
+  }
+
+  function beginTest(questions) {
+    modal('Test boshlanmoqda', 'Iltimos, kuting.', []);
+    call('startExam', [pendingName, TEST_ID], res => {
+      if (res && res.ok) {
+        closeModal();
+        S = { token: res.token, name: res.name, questions: questions, idx: 0, started: [], uploaded: [], done: false, result: null };
+        save();
+        renderQuestion(0);
+      } else {
+        const used = res && res.code === 'used';
+        modal(used ? 'Test allaqachon topshirilgan' : 'Testni boshlab bo‘lmadi', used ? 'Bu ism bilan test allaqachon topshirilgan.' : 'Qayta urinib ko‘ring.', [{ label: 'Tushunarli', primary: true }]);
+      }
+    }, () => modal('Server bilan bog‘lanib bo‘lmadi', 'Internetni tekshirib, qayta urinib ko‘ring.', [{ label: 'Tushunarli', primary: true }]));
+  }
+
+  /* ---------------- flow: speaking ---------------- */
+  const CIRC = 2 * Math.PI * 44;
+  function setRing(sec) {
+    $('#secs').textContent = Math.ceil(sec);
+    $('#ringFg').style.strokeDasharray = CIRC;
+    $('#ringFg').style.strokeDashoffset = CIRC * (1 - sec / ANSWER_SEC);
+  }
+  function renderQuestion(i) {
+    const n = S.questions.length;
+    show('sSpeak');
+    $('#qcard').classList.remove('rec');
+    $('#steps').innerHTML = S.questions.map((_, k) => `<i class="${k < i ? 'done' : (k === i ? 'on' : '')}"></i>`).join('');
+    $('#qCount').textContent = 'Savol ' + (i + 1) + ' / ' + n;
+    $('#qText').textContent = S.questions[i];
+    setRing(ANSWER_SEC);
+    $('#recState').textContent = 'Tayyor bo‘lsangiz, tugmani bosing. Signaldan keyin gapiring.';
+    $('#speakBtn').hidden = false; $('#speakBtn').disabled = false; $('#sendBox').hidden = true; $('#sendFail').hidden = true;
+    $('#speakBtn').focus();
+  }
+  function pickMime() {
+    const list = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4'];
+    for (const m of list) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} }
+    return '';
+  }
+  function beep() {
+    return new Promise(res => {
+      try {
+        if (actx.state === 'suspended') actx.resume();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.frequency.value = 880; g.gain.value = 0.18;
+        o.connect(g); g.connect(actx.destination);
+        o.onended = () => setTimeout(res, 120);
+        o.start(); o.stop(actx.currentTime + 0.28);
+      } catch (e) { res(); }
+    });
+  }
+  async function startAnswer() {
+    const i = S.idx;
+    $('#speakBtn').disabled = true;
+    try { await enableMic(); } catch (e) { micLost(e); return; }
+    await beep();
+    const mime = pickMime();
+    try { recorder = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 48000 } : undefined); }
+    catch (e) { recorder = new MediaRecorder(stream); }
+    chunks = [];
+    recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => onRecorded(i);
+    recorder.start(1000);
+    recording = true;
+    S.started[i] = true; save();
+    recStart = performance.now();
+    $('#qcard').classList.add('rec');
+    $('#speakBtn').hidden = true;
+    $('#recState').innerHTML = '<span class="dot"></span>Yozilmoqda. Gapiring!';
+    clearInterval(tickTimer);
+    tickTimer = setInterval(() => { setRing(Math.max(0, ANSWER_SEC - (performance.now() - recStart) / 1000)); }, 200);
+    clearTimeout(recTimer);
+    recTimer = setTimeout(stopAnswer, ANSWER_SEC * 1000);
+  }
+  function stopAnswer() {
+    clearTimeout(recTimer); clearInterval(tickTimer); setRing(0);
+    if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) { onRecorded(S.idx); } }
+  }
+  function micLost(e) {
+    recording = false; clearTimeout(recTimer); clearInterval(tickTimer);
+    $('#qcard').classList.remove('rec');
+    modal('Mikrofon ishlamayapti', esc(micErrorText(e)), [{ label: 'Tushunarli', primary: true, onClick: () => { $('#speakBtn').hidden = false; $('#speakBtn').disabled = false; } }]);
+  }
+  function blobToB64(blob) {
+    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(blob); });
+  }
+  async function onRecorded(i) {
+    recording = false;
+    $('#qcard').classList.remove('rec');
+    $('#recState').textContent = 'Vaqt tugadi.';
+    $('#sendBox').hidden = false;
+    const type = (recorder && recorder.mimeType) || pickMime() || 'audio/webm';
+    const blob = new Blob(chunks, { type: type });
+    let b64 = '';
+    try { b64 = blob.size ? await blobToB64(blob) : ''; } catch (e) { b64 = ''; }
+    sendAnswer(i, b64, type, 3);
+  }
+  function sendAnswer(i, b64, mime, tries) {
+    retryPayload = [i, b64, mime];
+    $('#sendBox').hidden = false; $('#sendFail').hidden = true;
+    call('saveSpeakingAnswer', [S.token, i, S.questions[i], b64, mime], r => {
+      if (r && r.ok) { S.uploaded[i] = true; S.idx = i + 1; save(); retryPayload = null; next(); }
+      else if (r && r.code === 'notfound') sessionCancelled();
+      else if (r && r.code === 'finished') finish();
+      else failSend(i, b64, mime, tries);
+    }, () => failSend(i, b64, mime, tries));
+  }
+  function failSend(i, b64, mime, tries) {
+    if (tries > 1) { setTimeout(() => sendAnswer(i, b64, mime, tries - 1), 2000); return; }
+    $('#sendBox').hidden = true; $('#sendFail').hidden = false;
+  }
+  function next() {
+    if (S.idx < S.questions.length) renderQuestion(S.idx);
+    else finish();
+  }
+
+  /* ---------------- flow: finish ---------------- */
+  function finish() {
+    show('sAnalyze');
+    $('#anRetry').hidden = true;
+    $('#anText').textContent = 'AI javoblaringizni tinglab, baholamoqda. Bu 20–60 soniya olishi mumkin, sahifani yopmang.';
+    call('finishSpeaking', [S.token, S.questions.length], r => {
+      if (r && r.ok && r.pending) {
+        $('#anText').textContent = 'Javoblaringiz hali baholanmoqda. Birozdan keyin qayta urinib ko‘ring.';
+        $('#anRetry').hidden = false; return;
+      }
+      if (r && r.ok) { done(r.result); return; }
+      if (r && r.code === 'notfound') { sessionCancelled(); return; }
+      $('#anText').textContent = 'Natijani olib bo‘lmadi. Qayta urinib ko‘ring.'; $('#anRetry').hidden = false;
+    }, () => { $('#anText').textContent = 'Server bilan bog‘lanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.'; $('#anRetry').hidden = false; });
+  }
+  function stopMic() {
+    cancelAnimationFrame(rafId);
+    try { if (stream) stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    stream = null;
+  }
+  function done(result) {
+    stopMic();
+    S = { done: true, name: S.name, questions: S.questions, result: result || null, at: Date.now() };
+    save();
+    if (result) renderResult(result);
+    else showDoneMsg(false);
+  }
+  function showDoneMsg(already) {
+    $('#doneTitle').textContent = already ? 'Siz bu testni topshirgansiz' : 'Javoblaringiz qabul qilindi';
+    $('#doneText').textContent = already
+      ? 'Bu ism bilan test avval topshirilgan. Testni faqat bir marta topshirish mumkin.'
+      : 'Rahmat, ' + S.name + '. AI bahosi hozircha tayyor bo‘lmadi. Javoblaringiz saqlandi, natijani o‘qituvchingiz yuboradi.';
+    show('sDone');
+  }
+  function sessionCancelled() {
+    stopMic(); clearStore(); S = null;
+    show('sStart');
+    modal('Sessiya topilmadi', 'Bu test sessiyasi o‘qituvchi tomonidan bekor qilingan. Qaytadan boshlash uchun ismingizni kiriting.', [{ label: 'Tushunarli', primary: true }]);
+  }
+
+  /* ---------------- result ---------------- */
+  function renderResult(r) {
+    $('#resWho').textContent = S.name;
+    const crit = CRITERIA.map(c => {
+      const x = (r.criteria && r.criteria[c[0]]) || {};
+      return `<div class="crit-row"><b>${esc(c[1])}</b><span class="badge small">${esc(x.level || '—')}</span><span>${esc(x.comment || '')}</span></div>`;
+    }).join('');
+    const answers = (S.questions || []).map((q, i) => {
+      const a = (r.answers && r.answers[i]) || {};
+      const tr = a.transcript ? `<p class="quote">“${esc(a.transcript)}”</p>` : `<p class="quote empty">Javob eshitilmadi.</p>`;
+      const st = (a.strengths || []).length ? `<h4>Yaxshi tomonlari</h4><ul>${a.strengths.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
+      const ms = (a.mistakes || []).length ? `<h4>Xatolar va tuzatishlar</h4>${a.mistakes.map(m => `<div class="mist"><p class="fix"><s>${esc(m.original)}</s> → <ins>${esc(m.correction)}</ins></p><p>${esc(m.explanation)}</p></div>`).join('')}` : '';
+      const md = a.improved_answer ? `<h4>Yaxshiroq javob namunasi</h4><p class="model">${esc(a.improved_answer)}</p>` : '';
+      return `<div class="ans"><h3>${i + 1}. ${esc(q)}</h3><h4>Siz aytgan gap</h4>${tr}${st}${ms}${md}</div>`;
+    }).join('');
+    const tips = (r.tips || []).length ? `<h2>Keyingi mashq uchun</h2><ol class="tips">${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : '';
+    $('#resBody').innerHTML =
+      `<div class="levelbox"><div class="badge">${esc(r.overall_level || '—')}</div><div><p class="lbl">Taxminiy CEFR daraja</p><p>${esc(r.summary || '')}</p></div></div>` +
+      `<h2>Mezonlar bo‘yicha</h2><div class="crit">${crit}</div>` +
+      `<h2>Javoblaringiz</h2>${answers}${tips}`;
+    show('sResult');
+  }
+
+  /* ---------------- resume ---------------- */
+  function resume() {
+    // A recording interrupted by a reload counts as not answered (one attempt only).
+    const n = S.questions.length;
+    const firstLost = () => { for (let i = 0; i < n; i++) if (S.started[i] && !S.uploaded[i]) return i; return -1; };
+    const k = firstLost();
+    if (k >= 0) {
+      modal('Davom ettirilmoqda', 'Iltimos, kuting.', []);
+      call('saveSpeakingAnswer', [S.token, k, S.questions[k], '', ''], r => {
+        if (r && r.ok) { S.uploaded[k] = true; S.idx = Math.max(S.idx, k + 1); save(); closeModal(); resume(); }
+        else if (r && r.code === 'notfound') { closeModal(); sessionCancelled(); }
+        else if (r && r.code === 'finished') { closeModal(); finish(); }
+        else modal('Server bilan bog‘lanib bo‘lmadi', 'Sahifani yangilab, qayta urinib ko‘ring.', [{ label: 'Tushunarli', primary: true }]);
+      }, () => modal('Server bilan bog‘lanib bo‘lmadi', 'Sahifani yangilab, qayta urinib ko‘ring.', [{ label: 'Tushunarli', primary: true }]));
+      return;
+    }
+    if (S.idx >= n) { finish(); return; }
+    showMic(S.name, () => renderQuestion(S.idx));
+  }
+
+  /* ---------------- events ---------------- */
+  $('#startForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = cleanName($('#nameIn').value);
+    if (name.length < 5 || name.split(' ').length < 2) { $('#startErr').textContent = 'Ism va familiyangizni to‘liq yozing.'; return; }
+    $('#startErr').textContent = '';
+    checkName(name);
+  });
+  $('#micBtn').addEventListener('click', async () => {
+    $('#micErr').textContent = '';
+    try { await enableMic(); $('#micMeter').hidden = false; $('#micBtn').textContent = 'Mikrofon yoqildi'; $('#micBtn').disabled = true; }
+    catch (e) { $('#micErr').textContent = micErrorText(e); }
+  });
+  $('#micNext').addEventListener('click', () => { if (micNextAction) micNextAction(); });
+  $('#setupForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const qs = ['#q1', '#q2', '#q3'].map(s => cleanName($(s).value)).filter(Boolean);
+    if (!qs.length) { $('#setupErr').textContent = 'Kamida bitta savol yozing.'; return; }
+    if (qs.some(q => q.length < 8)) { $('#setupErr').textContent = 'Har bir savolni to‘liq yozing.'; return; }
+    $('#setupErr').textContent = '';
+    modal('Testni boshlaysizmi?',
+      `Test <b>${esc(pendingName)}</b> nomi bilan boshlanadi. ${qs.length} ta savol, har biriga 30 soniya. Testni faqat bir marta topshirish mumkin.`,
+      [{ label: 'Bekor qilish' }, { label: 'Boshlash', primary: true, onClick: () => beginTest(qs) }]);
+  });
+  $('#speakBtn').addEventListener('click', startAnswer);
+  $('#resendBtn').addEventListener('click', () => { if (retryPayload) sendAnswer(retryPayload[0], retryPayload[1], retryPayload[2], 3); });
+  $('#anRetry').addEventListener('click', finish);
+  window.addEventListener('beforeunload', e => { if (S && S.token && !S.done) { save(); e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------------- init ---------------- */
+  function init() {
+    if (!hasServer) { $('#startForm').hidden = true; $('#openExam').hidden = false; show('sStart'); return; }
+    S = load();
+    if (S && S.done) {
+      if (S.result) renderResult(S.result); else showDoneMsg(false);
+      call('isRegistered', [S.name, TEST_ID], reg => { if (reg === false) { clearStore(); S = null; show('sStart'); } }, () => {});
+    } else if (S && S.token) {
+      if (!S.started) S.started = []; if (!S.uploaded) S.uploaded = [];
+      resume();
+    } else {
+      S = null; show('sStart'); $('#nameIn').focus();
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
